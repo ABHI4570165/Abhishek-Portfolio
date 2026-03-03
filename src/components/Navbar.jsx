@@ -30,14 +30,14 @@ const Navbar = () => {
         <a href="#contact" onClick={closeMenu}>Contact</a>
 
         {/* MOBILE ONLY BUTTON (Hidden on PC via CSS) */}
-        <a href="/Resume.pdf" download className="btn-cv btn-mobile" onClick={closeMenu}>
+        <a href="https://drive.google.com/uc?export=download&id=1N1Xe4JXlXZXH6X1MqQFo49_st36GiBu9" target="_blank" rel="noreferrer" className="btn-cv btn-mobile" onClick={closeMenu}>
           Download CV
         </a>
       </div>
 
       <div className="nav-right">
         {/* PC ONLY BUTTON (Hidden on Mobile via CSS) */}
-        <a href="/Resume.pdf" download className="btn-cv btn-pc">
+        <a href="https://drive.google.com/uc?export=download&id=1N1Xe4JXlXZXH6X1MqQFo49_st36GiBu9" target="_blank" rel="noreferrer" className="btn-cv btn-pc">
           Download CV
         </a>
         
