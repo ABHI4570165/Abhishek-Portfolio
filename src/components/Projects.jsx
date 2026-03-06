@@ -3,12 +3,12 @@ const Projects = () => {
   const projects = [
   {
     id: 1,
-    title: "Modren Calculator",
-    description: "A modern, stylish calculator app featuring a glassmorphism UI design with a purple gradient background. Supports basic arithmetic operations with a responsive layout.  ",
-    techStack: ["HTML5", "CSS3", "Java Script"],
-    demo: "https://modren-calculator.vercel.app/",
-    source: "https://github.com/ABHI4570165/Modren-Calculator.git",
-    image: "/Modren-Calculator.png"
+    title: "Sales Savvy | Full-Stack E-Commerce Platform ",
+    description: "Developed a secure full-stack e-commerce platform using Spring Boot and MySQL, featuring role-based access, Google OAuth 2.0 authentication, and Razorpay payment integration. The responsive UI supports comprehensive product catalog management, real-time cart updates, and detailed user order tracking.",
+    techStack: ["React 19", "Spring Boot 4", "MySQL", "Razorpay API", "Google OAuth 2.0"],
+    demo: "https://drive.google.com/file/d/1roneNT5C9ZPWC9NEDGJydSZcoVa8tJ8R/view?usp=drivesdk",
+    source: "https://github.com/ABHI4570165/Sales-Savvy.git",
+    image: "/Sales.png"
   },
   {
     id: 2,
