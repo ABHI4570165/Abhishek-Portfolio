@@ -12,6 +12,15 @@ const Projects = () => {
   },
   {
     id: 2,
+    title: "Smart Conference Hall Booking System",
+    description: "A full-featured conference hall booking system built with React.js, Tailwind CSS, Context API & LocalStorage. Role-based auth, smart conflict detection, admin dashboard & analytics — no backend required.",
+    techStack: ["React.js", "React Router DOM", "Context API", "Tailwind CSS", "PostCSS", "LocalStorage", "Lucide React"],
+    demo: "https://conference-hall-booking-system-abhi.vercel.app/",
+    source: "https://github.com/ABHI4570165/Conference-Hall-Booking-System",
+    image: "/Conference.png"
+  },
+  {
+    id: 3,
     title: "Food App",
     description: "This is a frontend-only, fully responsive landing page for Omnifood built with HTML, CSS, and JavaScript that adapts seamlessly to all device sizes. It focuses entirely on the visual interface and layout, meaning no actual backend operations",
     techStack: ["HTML5", "CSS3", "java Script"],
@@ -20,7 +29,7 @@ const Projects = () => {
     image: "/foodApp.png"
   },
   {
-    id: 3,
+    id: 4,
     title: "Rock Paper Scissor Game",
     description: "A web-based Rock-Paper-Scissors game that allows users to play against the computer. The game features a simple and intuitive interface, score tracking, and responsive design for an engaging user experience.",
     techStack: ["HTML5", "CSS3", "java Script"],
