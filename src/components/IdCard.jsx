@@ -32,7 +32,7 @@ const IdCard = () => {
                 <span className="id-hole" />
                 <span className="id-org">DEVELOPER ID</span>
               </div>
-              <img src="/photo.png" alt="Abhishek Y S" className="id-photo" />
+              <img src="/photo-portrait.webp" alt="Abhishek Y S" className="id-photo" width="130" height="160" />
               <h3 className="id-name">ABHISHEK Y S</h3>
               <p className="id-role">Full Stack Developer</p>
               <div className="id-fields">
