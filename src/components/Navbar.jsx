@@ -1,52 +1,58 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+// CV links as set on main ("updated ressume").
+const CV_LINK_MOBILE = "https://drive.google.com/file/d/1N1Xe4JXlXZXH6X1MqQFo49_st36GiBu9/view?usp=drive_link";
+const CV_LINK_PC = "https://drive.google.com/file/d/1OOdlgjwmEd1T3NhviaOZqH43J5wzPT9L/view?usp=drive_link";
 
 const Navbar = () => {
   // State to manage the mobile menu open/close
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
-  // Function to toggle the menu
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? window.scrollY / max : 0);
+    };
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  // Function to close menu when a link is clicked
-  const closeMenu = () => {
-    setIsOpen(false);
-  };
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="navbar">
-      
-      {/* Logo */}
-      <div className="logo">
-        <span className="text-gradient">MyPortfolio</span>
-      </div>
-      
-      {/* Nav Links Container */}
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+
+      <a href="#home" className="logo" onClick={closeMenu}>AYS<span>.</span></a>
+
       <div className={`nav-links ${isOpen ? 'active' : ''}`}>
         <a href="#home" onClick={closeMenu}>Home</a>
+        <a href="#about" onClick={closeMenu}>About</a>
+        <a href="#work" onClick={closeMenu}>Work</a>
         <a href="#skills" onClick={closeMenu}>Skills</a>
         <a href="#projects" onClick={closeMenu}>Projects</a>
         <a href="#contact" onClick={closeMenu}>Contact</a>
 
-        {/* MOBILE ONLY BUTTON (Hidden on PC via CSS) */}
-        <a href="https://drive.google.com/file/d/1N1Xe4JXlXZXH6X1MqQFo49_st36GiBu9/view?usp=drive_link" target="_blank" rel="noreferrer" className="btn-cv btn-mobile" onClick={closeMenu}>
+        {/* MOBILE ONLY BUTTON */}
+        <a href={CV_LINK_MOBILE} target="_blank" rel="noreferrer" className="btn-cv btn-mobile" onClick={closeMenu}>
           Download CV
         </a>
       </div>
 
       <div className="nav-right">
-        {/* PC ONLY BUTTON (Hidden on Mobile via CSS) */}
-        <a href="https://drive.google.com/file/d/1OOdlgjwmEd1T3NhviaOZqH43J5wzPT9L/view?usp=drive_link" target="_blank" rel="noreferrer" className="btn-cv btn-pc">
+        {/* PC ONLY BUTTON */}
+        <a href={CV_LINK_PC} target="_blank" rel="noreferrer" className="btn-cv btn-pc">
           Download CV
         </a>
-        
-        {/* Hamburger Icon with Click Event */}
-        <div className="menu-icon" onClick={toggleMenu}>
-          {isOpen ? '✕' : '☰'} 
-        </div>
+
+        <button className="menu-icon" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+          {isOpen ? '✕' : '☰'}
+        </button>
       </div>
 
+      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
     </nav>
   );
 };
