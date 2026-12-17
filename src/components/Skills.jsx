@@ -1,75 +1,112 @@
- import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaJava, FaGitAlt, FaGithub, FaDatabase } from "react-icons/fa";
-  import { SiBootstrap, SiTailwindcss, SiMysql, SiPostman, SiVercel, SiEclipseide } from "react-icons/si"; //
-  import { BiLogoSpringBoot } from "react-icons/bi";
-  import { VscVscode } from "react-icons/vsc"; 
+import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaJava, FaGitAlt, FaGithub, FaDatabase, FaLinux } from "react-icons/fa";
+import {
+  SiBootstrap, SiMysql, SiPostman, SiVercel, SiEclipseide, SiTypescript, SiNextdotjs, SiTailwindcss,
+  SiNodedotjs, SiExpress, SiNestjs, SiSocketdotio, SiWebrtc, SiMongodb, SiPostgresql, SiRedis, SiPrisma,
+  SiDocker, SiGithubactions, SiJest,
+} from "react-icons/si";
+import { BiLogoSpringBoot } from "react-icons/bi";
+import { VscVscode } from "react-icons/vsc";
+import Tilt from "./Tilt";
+
+// Each skill is laid out as an element of a "periodic table"
+const skillsData = [
+  {
+    title: "Frontend",
+    group: "fe",
+    items: [
+      { symbol: "Ht", name: "HTML5", icon: <FaHtml5 /> },
+      { symbol: "Cs", name: "CSS3", icon: <FaCss3Alt /> },
+      { symbol: "Js", name: "JavaScript", icon: <FaJs /> },
+      { symbol: "Ts", name: "TypeScript", icon: <SiTypescript /> },
+      { symbol: "Re", name: "React.js", icon: <FaReact /> },
+      { symbol: "Nx", name: "Next.js", icon: <SiNextdotjs /> },
+      { symbol: "Tw", name: "Tailwind CSS", icon: <SiTailwindcss /> },
+      { symbol: "Bs", name: "Bootstrap", icon: <SiBootstrap /> },
+    ]
+  },
+  {
+    title: "Backend",
+    group: "be",
+    items: [
+      { symbol: "Ja", name: "Java", icon: <FaJava /> },
+      { symbol: "Cj", name: "Core Java", icon: <FaJava /> },
+      { symbol: "Je", name: "J2EE", icon: <BiLogoSpringBoot /> },
+      { symbol: "Sb", name: "Spring Boot", icon: <BiLogoSpringBoot /> },
+      { symbol: "No", name: "Node.js", icon: <SiNodedotjs /> },
+      { symbol: "Ex", name: "Express", icon: <SiExpress /> },
+      { symbol: "Ns", name: "NestJS", icon: <SiNestjs /> },
+      { symbol: "Io", name: "Socket.IO", icon: <SiSocketdotio /> },
+      { symbol: "Wr", name: "WebRTC", icon: <SiWebrtc /> },
+    ]
+  },
+  {
+    title: "Data",
+    group: "db",
+    items: [
+      { symbol: "My", name: "MySQL", icon: <SiMysql /> },
+      { symbol: "Mg", name: "MongoDB", icon: <SiMongodb /> },
+      { symbol: "Pg", name: "PostgreSQL", icon: <SiPostgresql /> },
+      { symbol: "Rd", name: "Redis", icon: <SiRedis /> },
+      { symbol: "Pr", name: "Prisma", icon: <SiPrisma /> },
+      { symbol: "Jd", name: "JDBC", icon: <FaDatabase /> },
+      { symbol: "Sq", name: "SQL", icon: <FaDatabase /> },
+    ]
+  },
+  {
+    title: "Tools & DevOps",
+    group: "tl",
+    items: [
+      { symbol: "Gt", name: "Git", icon: <FaGitAlt /> },
+      { symbol: "Gh", name: "GitHub", icon: <FaGithub /> },
+      { symbol: "Dk", name: "Docker", icon: <SiDocker /> },
+      { symbol: "Ga", name: "GitHub Actions", icon: <SiGithubactions /> },
+      { symbol: "Lx", name: "Linux", icon: <FaLinux /> },
+      { symbol: "Jt", name: "Jest", icon: <SiJest /> },
+      { symbol: "Vs", name: "VS Code", icon: <VscVscode /> },
+      { symbol: "Pm", name: "Postman", icon: <SiPostman /> },
+      { symbol: "Vc", name: "Vercel", icon: <SiVercel /> },
+      { symbol: "Ec", name: "Eclipse", icon: <SiEclipseide /> },
+    ]
+  }
+];
+
+// Give every skill a running "atomic number" across all categories
+let counter = 0;
+skillsData.forEach((c) => c.items.forEach((s) => { s.atomic = ++counter; }));
 
 const Skills = () => {
-  
-   const skillsData = [
-    {
-      id: 1,
-      title: "Frontend",
-      items: [
-        { name: "HTML5", icon: <FaHtml5 color="#E34F26" /> },
-        { name: "CSS3", icon: <FaCss3Alt color="#1572B6" /> },
-        { name: "JavaScript", icon: <FaJs color="#F7DF1E" /> },
-        { name: "React.js", icon: <FaReact color="#61DAFB" /> },
-        { name: "Bootstrap", icon: <SiBootstrap color="#7952B3" /> },
-      ]
-    },
-    {
-      id: 2,
-      title: "Backend",
-      items: [
-        { name: "Java", icon: <FaJava color="#007396" /> },
-        { name: "Core Java", icon: <FaJava color="#E76F00" /> },
-        { name: "J2EE", icon: <BiLogoSpringBoot color="#6DB33F" /> },
-        { name: "MySQL", icon: <SiMysql color="#4479A1" /> },
-        { name: "JDBC", icon: <FaDatabase color="#f29111" /> },
-        { name: "SQL", icon: <FaDatabase color="#00758F" /> }
-      ]
-    },
-    {
-      id: 3,
-      title: "Tools",
-      items: [
-        { name: "Git", icon: <FaGitAlt color="#F05032" /> },
-        { name: "GitHub", icon: <FaGithub color="#ffffff" /> },
-        { name: "VS Code", icon: <VscVscode color="#007ACC" /> }, // Updated here
-        { name: "Vercel", icon: <SiVercel color="#ffffff" /> },
-        { name: "Eclipse", icon: <SiEclipseide color="#2C2255" /> },
-        { name: "Postman", icon: <SiPostman color="#FF6C37" /> }
-      ]
-    }
-  ];
 
   return (
-    <section id="skills" className="container" style={{ padding: '50px 0' }}>
-      <h2 className="section-title">Skills</h2>
+    <section id="skills" className="skills container">
+      <div className="section-head reveal">
+        <span className="section-index">03</span>
+        <h2 className="section-title">Periodic Table of Skills</h2>
+      </div>
 
-      <div className="skills-grid">
+      <div className="ptable">
         {skillsData.map((category) => (
-          <div key={category.id} className="skill-box">
-            
-            <h3 className="skill-title">{category.title}</h3>
-            
-            <div className="skill-list">
-              {category.items.map((skill, index) => (
-                <div key={index} className="skill-tag">
-                  {/* Icon */}
-                  <span className="skill-icon-wrapper">{skill.icon}</span>
-                  {/* Name */}
-                  <span>{skill.name}</span>
-                </div>
-              ))}
+          <div key={category.title} className="ptable-row reveal">
+            <div className="ptable-label">
+              <span className={`legend-swatch ${category.group}`} />
+              {category.title}
             </div>
-            
+            <div className="ptable-cells">
+              {category.items.map((skill) => {
+                return (
+                  <Tilt key={skill.name} className={`element ${category.group}`} max={18}>
+                    <span className="el-num">{skill.atomic}</span>
+                    <span className="el-icon">{skill.icon}</span>
+                    <span className="el-symbol">{skill.symbol}</span>
+                    <span className="el-name">{skill.name}</span>
+                  </Tilt>
+                );
+              })}
+            </div>
           </div>
         ))}
       </div>
     </section>
   );
 };
-
 
 export default Skills;

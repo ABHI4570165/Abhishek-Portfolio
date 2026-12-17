@@ -1,0 +1,190 @@
+// Content for the two production case studies.
+// Facts come from each project's portfolio write-up. Screens are from demo
+// workspaces filled with fictional data, so no real user information appears.
+
+export const arivu = {
+  id: 'arivu',
+  index: '01',
+  layout: 'split',
+  name: 'Arivu',
+  kannada: 'ಅರಿವು',
+  roman: 'arivu',
+  meaning: 'Kannada for “knowledge”',
+  icon: '/work/arivu/icon.webp',
+  pdf: { href: '/work/arivu/Arivu-case-study.pdf', file: 'Arivu-case-study.pdf', pages: 18, size: '4.3 MB' },
+  tagline: 'Campus hiring, proctored online tests, AI reports and mentoring, all in one app.',
+  problem:
+    'A campus drive ran on four separate apps: a registration portal, a test platform, a counsellor portal and a results dashboard.',
+  built:
+    'I merged them into one product with one dashboard, then added live webcam proctoring, self-hosted AI assessment reports, sales and marketing CRM portals, and a single sign-in for every role. It is live in production for M H Foundation.',
+  meta: [
+    ['Role', 'Full-stack · design to deploy'],
+    ['Year', '2026'],
+    ['Stack', 'MERN · WebRTC · Llama 3.2'],
+  ],
+  stats: [
+    { value: 6, label: 'portals in one app' },
+    { value: 340, suffix: '+', label: 'API endpoints' },
+    { value: 59, label: 'data models' },
+    { value: 77, prefix: '~', suffix: 'k', label: 'lines of code' },
+  ],
+  journey: ['Register', 'Attend', 'Verify ID', 'Mentorship form', 'Round 1', 'Round 2', 'Selected'],
+  tabs: [
+    {
+      id: 'features',
+      label: 'What it does',
+      type: 'features',
+      items: [
+        { title: 'Registration & student journey', text: 'Application and custom forms, attendance, an ID-verification desk and a mentorship questionnaire. Each workspace has its own ordered journey, and the server enforces the order.' },
+        { title: 'Online assessment', text: 'Drives, rounds and tests with MCQ, typed and coding questions. Code runs against test cases in C++, Java, Python and JavaScript. Includes cutoffs, round-by-round qualification, negative marking and walk-in tests.' },
+        { title: 'Live proctoring', text: 'Webcam tiles of every student taking a test, grouped by drive. Admins send warnings with photo or video proof and can terminate a test, even after submission.' },
+        { title: 'AI assessment reports', text: 'Each student’s report is written by a self-hosted LLM, so answers never leave the server. A priority queue handles urgent colleges first.' },
+        { title: 'Mentor portal', text: 'Email invitations, an admission pipeline, availability slots with a public booking page, Google Calendar and Meet, and Razorpay donations with PDF receipts.' },
+        { title: 'Sales & marketing CRM', text: 'Lead pipeline as a list or a drag-and-drop board, follow-up reminders and college outreach. Bulk assignment, search by name or phone from any page, and admin-approved marketing drafts.' },
+        { title: 'One sign-in, six roles', text: 'Admins, viewers, mentors, coordinators, sales and marketing share one sign-in page, with a role chooser for people who have several roles. Colleges get read-only result links, and Excel exports are logged.' },
+      ],
+    },
+    {
+      id: 'engine',
+      label: 'Under the hood',
+      type: 'specs',
+      items: [
+        { kicker: 'In the browser', title: 'Face presence check', points: ['Google BlazeFace short-range (MediaPipe, 230 KB TFLite)', 'GPU (WebGL) first, WebAssembly fallback', 'One check per second; 2+ faces twice in a row = violation', 'No frame is ever uploaded'] },
+        { kicker: 'Real-time', title: 'Live video', points: ['WebRTC peer-to-peer with Socket.IO signalling', 'Adaptive bitrate: 150 kbps grid tiles, 700 kbps when opened', '60-second reconnect grace period', 'Video is never recorded'] },
+        { kicker: 'Integrity', title: 'Exam integrity checks', points: ['Tab switch, fullscreen exit, clipboard and shortcut blocking', 'DevTools heuristic, idle time, camera-track loss', 'Optional GPS lock (200 m, haversine)', '3 violations → auto-submitted as malpractice'] },
+        { kicker: 'Self-hosted AI', title: 'Assessment reports', points: ['Meta Llama 3.2 3B on Ollama, on the app’s own VPS', 'systemd limits: 2 cores, 6 GB RAM, 1 GB prompt cache', 'No outside-AI fallback: a marks-only report if the model is down'] },
+        { kicker: 'Guard-railed AI', title: 'Course-fit recommendation', points: ['A rules engine scores a 60-question screening test per track', 'The LLM may only pick from allowed tracks', 'Enforced by JSON-schema output, temperature 0, seed 42'] },
+        { kicker: 'Sandboxed', title: 'Code grading', points: ['Judge0 CE, self-hosted, isolate sandbox with no network', 'Python, Java, C++, C and JavaScript', 'Batches of 20 test cases, at most 4 runs at once'] },
+      ],
+    },
+    {
+      id: 'bugs',
+      label: 'Bugs I hunted',
+      type: 'incidents',
+      items: [
+        { title: 'AI reports failed every ~13 students', symptom: 'Report generation died partway through a batch, again and again.', cause: 'The model server’s prompt cache grew past the service’s 6 GB memory limit, so it was killed mid-report.', fix: 'Capped the cache at 1 GB in systemd and re-queued the failed reports.', result: 'Generation has been stable since.' },
+        { title: 'Live video dropped on refresh', symptom: 'A student refreshing the page vanished from the admin’s proctoring grid.', cause: 'A race between the old connection closing and the new one joining.', fix: 'Added a 60-second reconnect grace period; the admin’s view re-attaches to the student automatically.', result: 'Video comes back on its own after a refresh.' },
+        { title: 'Whole offices locked out at sign-in', symptom: 'Staff on one shared network were blocked from signing in.', cause: 'The rate limiter counted successful logins per IP address.', fix: 'Count only failed attempts, per IP and per email.', result: 'Tested: 30 people on one network all get in, and password guessing is still blocked after 10 tries.' },
+        { title: 'Shared sales leads, no migration', symptom: 'Sales teams needed to share leads, but each lead had a single owner field.', cause: 'Changing the owner field would have meant migrating every existing record.', fix: 'Added a members list beside the owner field, with shared access helpers.', result: 'Old records kept working without a data migration.' },
+      ],
+    },
+    {
+      id: 'stack',
+      label: 'Stack',
+      type: 'stack',
+      groups: [
+        { label: 'Frontend', items: ['React 18', 'Vite', 'Tailwind CSS', 'TanStack Query', 'React Router', 'CodeMirror', 'MediaPipe', 'Socket.IO client'] },
+        { label: 'Backend', items: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'Socket.IO', 'JWT', 'Helmet', 'Nodemailer', 'PDFKit'] },
+        { label: 'AI & real-time', items: ['Llama 3.2 3B', 'Ollama', 'Llama 3.1 8B', 'WebRTC', 'Judge0'] },
+        { label: 'Integrations', items: ['Razorpay', 'Google Calendar / Meet', 'Cloudinary', 'SMTP'] },
+        { label: 'DevOps', items: ['GitHub Actions', 'Linux VPS', 'PM2', 'systemd', 'rsync over SSH'] },
+        { label: 'Testing', items: ['API end-to-end tests', 'Playwright', 'k6 load tests'] },
+      ],
+    },
+  ],
+  screens: [
+    { file: '07-live-proctoring', caption: 'Live proctoring: every webcam in a drive, peer-to-peer' },
+    { file: '08-proctoring-student-window', caption: 'One student opened: warn with photo proof, or terminate' },
+    { file: '02-admin-overview', caption: 'Admin overview across all workspaces' },
+    { file: '04-workspace-home-and-journey', caption: 'Workspace home and the ordered student journey' },
+    { file: '06-student-test-screen', caption: 'The student’s test screen, with webcam preview' },
+    { file: '10-cutoff-analysis', caption: 'Cutoff analysis before qualifying a round' },
+    { file: '13-sales-pipeline-board', caption: 'Sales CRM: drag-and-drop pipeline board' },
+    { file: '15-mentor-dashboard', caption: 'Mentor portal dashboard' },
+    { file: '03-admin-overview-dark-mode', caption: 'Dark mode' },
+  ],
+};
+
+export const nudireach = {
+  id: 'nudireach',
+  index: '02',
+  layout: 'wide',
+  name: 'NudiReach',
+  kannada: 'ನುಡಿ',
+  roman: 'nudi',
+  meaning: 'Kannada for “word, speech”',
+  icon: '/work/nudireach/icon.webp',
+  pdf: { href: '/work/nudireach/NudiReach-case-study.pdf', file: 'NudiReach-case-study.pdf', pages: 16, size: '3.1 MB' },
+  tagline: 'A WhatsApp & Instagram team inbox that turns every enquiry into a tracked lead.',
+  problem:
+    'Enquiries for free skill courses arrived on WhatsApp and Instagram and were answered from a single phone. Nothing could be shared across staff or followed up reliably, there was no record of consent, and no way to tell which ad or poster brought students in.',
+  built:
+    'One real-time inbox for the team, a lead CRM, consent-aware broadcasts, a no-code automation builder, and in-app WhatsApp Status and Instagram ads with cost per lead, all on Meta’s official APIs. In production since December 2026.',
+  meta: [
+    ['Role', 'Full-stack · end to end'],
+    ['Year', '2026'],
+    ['Stack', 'NestJS · Next.js · Postgres · Redis'],
+  ],
+  stats: [
+    { value: 455, label: 'automated tests' },
+    { value: 127, label: 'REST endpoints' },
+    { value: 3, label: 'Meta APIs integrated' },
+    { value: 34, prefix: '~', suffix: 'k', label: 'lines of TypeScript' },
+  ],
+  tabs: [
+    {
+      id: 'features',
+      label: 'What it does',
+      type: 'features',
+      items: [
+        { title: 'Shared inbox', text: 'WhatsApp and Instagram in one real-time inbox, with round-robin or least-busy assignment, internal notes and the 24-hour reply window.' },
+        { title: 'Contacts & consent', text: 'Lists, CSV import and export, and opt-in and opt-out history. Opt-out keywords are honoured automatically.' },
+        { title: 'Lead pipeline', text: 'New → Contacted → Qualified → Meeting → Won or Lost, with an owner, a value and time-stamped stages.' },
+        { title: 'Templates & broadcasts', text: 'Meta-approved templates sent to opted-in lists at a controlled rate, tracked from sent to delivered, read and replied.' },
+        { title: 'No-code automation', text: 'A visual flow builder with questions, buttons, conditions, delays, lead updates and hand-over to a person. Includes versioning, checks and test runs.' },
+        { title: 'Run ads', text: 'WhatsApp Status and Instagram ads created through Meta’s Marketing API. Budgets are capped, and results sync every 30 minutes.' },
+        { title: 'Ads, links & QR codes', text: 'Every ad, poster or link gets a ref code, a click-to-chat link and a QR code, so each lead source has a cost per lead.' },
+        { title: 'Instagram scheduler', text: 'Feed posts, carousels and reels on a schedule, with CSV import. An AI assistant suggests captions, and a person always picks and edits.' },
+        { title: 'Dashboard & analytics', text: 'Trends, conversion rate and first-response time, compared with the previous period.' },
+        { title: 'Team & security', text: 'Admin and Agent roles, two-step login (TOTP) and an audit log.' },
+      ],
+    },
+    {
+      id: 'engine',
+      label: 'Under the hood',
+      type: 'specs',
+      items: [
+        { kicker: 'Webhooks', title: 'Never double-counted', points: ['HMAC-SHA256 over the raw bytes, compared in constant time', 'Stored first, then processed by a worker', 'Meta’s retries never create duplicates'] },
+        { kicker: 'Queues', title: 'Retries with back-off', points: ['BullMQ on Redis with exponential back-off', 'Webhooks: 8 tries from 2 s · messages: 6 tries from 5 s', 'Dead-letter queue, plus live agent updates over Socket.IO'] },
+        { kicker: 'Broadcasts', title: '60 to 1,000 msgs / min', points: ['Batches claimed with FOR UPDATE SKIP LOCKED', 'ID = broadcast:<campaign>:<contact>, so nothing is sent twice', 'Consent re-checked before every message'] },
+        { kicker: 'Automation', title: 'My own flow interpreter', points: ['A pure function of (definition, state, event)', 'The same engine drives live sends and the test simulator', 'Idempotency key per step; React Flow canvas with dagre layout'] },
+        { kicker: 'Security', title: 'TOTP written from scratch', points: ['RFC 6238: 6 digits, 30-second steps, HMAC-SHA1', 'Secret encrypted with AES-256-GCM', '8 recovery codes stored as SHA-256 hashes'] },
+        { kicker: 'AI', title: 'Caption assistant', points: ['Claude Opus 5.5 via the Anthropic API, structured outputs', 'JSON schema → 3 captions, re-checked with Zod', 'English, Kannada or mixed; 100 suggestions a day per team'] },
+      ],
+    },
+    {
+      id: 'safety',
+      label: 'Safety by design',
+      type: 'cards',
+      items: [
+        { title: 'Safe ad spending', text: 'Every Meta object is created paused and activated only once all of them exist. The Admin must retype the daily budget, a server-side cap applies, and every action is audited.' },
+        { title: 'Tested without spending a rupee', text: '314 unit and 141 end-to-end tests. The end-to-end suites run against real PostgreSQL and Redis with a fake Graph API server, so no real Meta calls or spend happen.' },
+        { title: 'Accounts & tokens', text: 'bcrypt (cost 12), a 15-minute in-memory access token, a rotating HttpOnly refresh cookie and a strict CSP. Meta tokens stay only on the server.' },
+        { title: 'Privacy', text: 'Marketing goes only to recorded opt-ins, messaging windows are enforced, and an automatic job applies data retention.' },
+        { title: 'Hardened production', text: 'Docker Compose on an Ubuntu VPS: non-root, read-only containers with no capabilities, Caddy with automatic HTTPS, and nightly verified backups.' },
+        { title: 'AI only where it helps', text: 'Customer replies, flows, lead routing and opt-outs are rule-based and predictable on purpose. AI only drafts captions for a person to choose.' },
+      ],
+    },
+    {
+      id: 'stack',
+      label: 'Stack',
+      type: 'stack',
+      groups: [
+        { label: 'Frontend', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'TanStack Query & Table', 'React Flow', 'React Hook Form', 'Zod'] },
+        { label: 'Backend', items: ['NestJS 11', 'Prisma 7', 'PostgreSQL 16', 'Redis 7', 'BullMQ', 'Socket.IO', 'Pino', 'OpenAPI'] },
+        { label: 'Meta & integrations', items: ['WhatsApp Cloud API', 'Instagram Messaging API', 'Meta Marketing API', 'Graph API v26.0', 'Anthropic API', 'Sentry'] },
+        { label: 'Infra & testing', items: ['Docker Compose', 'Caddy', 'Ubuntu VPS', 'pnpm monorepo', 'Jest', 'Supertest'] },
+      ],
+    },
+  ],
+  screens: [
+    { file: '03-inbox', caption: 'Shared inbox: conversation, consent, lead and automation in one view' },
+    { file: '10-flow-editor', caption: 'Visual flow builder: a lead-qualification flow' },
+    { file: '02-dashboard', caption: 'Home dashboard, compared with the previous 7 days' },
+    { file: '05-leads', caption: 'Lead pipeline with owners and stages' },
+    { file: '12-run-ads', caption: 'Run WhatsApp Status & Instagram ads with capped budgets' },
+    { file: '14-ads-links', caption: 'Ads, links & QR codes: leads and cost per source' },
+    { file: '11-analytics', caption: 'Analytics: conversion and first-response time' },
+    { file: '16-mobile-inbox', caption: 'The inbox on a phone' },
+  ],
+};
